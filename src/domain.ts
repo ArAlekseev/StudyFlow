@@ -40,7 +40,7 @@ export function localDate(now = new Date()) {
 export function latestDeadline(today: string) {
   const date = new Date(today + 'T12:00:00')
   date.setDate(date.getDate() + 364)
-  return localDate(date)
+  return date.getFullYear() > 9999 ? '9999-12-31' : localDate(date)
 }
 
 function check(condition: unknown, message: string): asserts condition {
@@ -78,14 +78,9 @@ function validateItems(items: Subject[] | Task[]) {
   return ids
 }
 
-export function validateData(data: StudyData) {
-  const subjects = validateItems(data.subjects)
-  validateItems(data.tasks)
-  for (const subject of data.subjects) {
-    check(typeof subject.color === 'string' && /^#[0-9a-f]{6}$/i.test(subject.color), 'Выберите цвет.')
-  }
-  for (const task of data.tasks) {
-    check(subjects.has(task.subjectId), 'Сначала перенесите или удалите задания этой дисциплины.')
+export function validateTasks(tasks: Task[]) {
+  validateItems(tasks)
+  for (const task of tasks) {
     check(typeof task.description === 'string', 'Некорректное описание.')
     check(typeof task.priority === 'string' && Object.hasOwn(priorities, task.priority), 'Выберите приоритет.')
     validateDate(task.deadline)
@@ -97,6 +92,11 @@ export function validateData(data: StudyData) {
     }
     validateMinutes(completed(task))
   }
+}
+
+export type Availability = Pick<StudyData, 'weekly' | 'overrides'>
+
+export function validateAvailability(data: Availability) {
   check(Array.isArray(data.weekly) && data.weekly.length === 7, 'Укажите время для всех дней недели.')
   for (const minutes of data.weekly) validateMinutes(minutes)
   check(data.overrides && typeof data.overrides === 'object' && !Array.isArray(data.overrides),
@@ -107,16 +107,32 @@ export function validateData(data: StudyData) {
   }
 }
 
+export function validateData(data: StudyData) {
+  const subjects = validateItems(data.subjects)
+  for (const subject of data.subjects) {
+    check(typeof subject.color === 'string' && /^#[0-9a-f]{6}$/i.test(subject.color), 'Выберите цвет.')
+  }
+  validateTasks(data.tasks)
+  for (const task of data.tasks) {
+    check(subjects.has(task.subjectId), 'Сначала перенесите или удалите задания этой дисциплины.')
+  }
+  validateAvailability(data)
+}
+
 export function upsert<T extends { id: string }>(items: T[], item: T): T[] {
   return items.some(old => old.id === item.id)
     ? items.map(old => old.id === item.id ? item : old)
     : [...items, item]
 }
 
-export function saveTask(data: StudyData, task: Task, today: string): StudyData {
+export function validateTaskDates(task: Task, today: string) {
   validateDate(task.deadline)
   check(task.deadline <= latestDeadline(today), 'Дедлайн должен быть в пределах 365 дней, включая сегодня.')
   check(task.work.every(entry => entry.date <= today), 'Дата выполненной работы не может быть в будущем.')
+}
+
+export function saveTask(data: StudyData, task: Task, today: string): StudyData {
+  validateTaskDates(task, today)
   return { ...data, tasks: upsert(data.tasks, task) }
 }
 
