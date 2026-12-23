@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1c233a;
+  background: #f7f8fc;
+  --accent: #594bd5;
+  --muted: #647087;
+  --line: #e5e8f1;
+}
+.lucide { stroke-width: 1.8; flex-shrink: 0; }
+a:focus-visible { outline: 3px solid #8978ff; outline-offset: 3px; }
+.shell { display: grid; grid-template-columns: 248px 1fr; }
+aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 32px 18px 22px;
+  border-right: 1px solid var(--line);
+}
+.brand { margin: 0 12px 48px; font-size: 23px; font-weight: 700; letter-spacing: -.8px; }
+.brand span { background: var(--accent); color: white; border-radius: 12px; width: 40px; height: 40px; }
+nav { display: grid; gap: 6px; }
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  color: #536078;
+}
+nav a:hover { background: #f6f7fb; }
+nav a[aria-current] { color: var(--accent); background: #efedff; font-weight: 600; }
+.local { border-top: 1px solid var(--line); padding: 22px 14px 0; }
+.local, .date, .stat, .empty p { color: var(--muted); font-size: 14px; }
+main { width: 100%; max-width: 1260px; padding: 32px clamp(24px, 4vw, 64px); margin: auto; margin-top: 0; }
+header { margin-bottom: 26px; }
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -.8px; }
+.date span::first-letter { text-transform: uppercase; }
+.welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px 34px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #edecff, #e6eaff);
+}
+h2 { font-weight: 650; font-size: 18px; letter-spacing: -.3px; }
+.welcome h2 { max-width: 59%; font-size: clamp(22px, 2vw, 28px); letter-spacing: -.6px; line-height: 1.25; }
+.welcome p { margin: 10px 0 20px; color: #515a79; font-size: 15px; }
+.welcome a { padding: 11px 18px; border-radius: 10px; background: var(--accent); color: white; font-size: 14px; font-weight: 600; }
+.welcome a:hover { background: #483bbd; }
+.welcome img { position: absolute; z-index: -1; height: 100%; width: 43%; right: 2%; bottom: 0; object-fit: contain; object-position: center bottom; }
+.card { border: 1px solid var(--line); background: white; border-radius: 17px; box-shadow: 0 2px 4px #26245704; }
+.stat { padding: 22px; }
+.stat:hover { border-color: #bfb9f9; }
+.stat strong { font-size: 26px; color: #1c233a; line-height: 1.25; margin-top: 4px; }
+.tile { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0; }
+.purple { background: #f0edff; color: #6954db; }
+.teal { background: #def8f2; color: #108879; }
+.orange { background: #fff1df; color: #dd7a21; }
+.panel { padding: 22px 24px 12px; }
+.panel a { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.panel a svg { color: var(--muted); }
+.panel a:hover { color: var(--accent); }
+.empty { display: grid; justify-items: center; text-align: center; padding: 44px 10px; }
+.empty svg { color: #8c92b6; margin-bottom: 16px; stroke-width: 1.55; }
+.empty h3 { font-weight: 600; }
+.empty p { margin-top: 5px; }
+
+@media (max-width: 1100px) {
+  .shell { grid-template-columns: 210px 1fr; }
+  aside { padding-inline: 10px; }
+  .welcome h2, .welcome p { max-width: 60%; }
+  .welcome img { right: 0; }
+  .stat, .panel { padding: 16px; gap: 10px; }
+}
+@media (max-width: 900px) {
+  .shell { display: block; }
+  aside { position: static; height: auto; padding: 16px; border-bottom: 1px solid var(--line); }
+  .brand { margin: 0 0 16px; font-size: 21px; }
+  .local { display: none; }
+  nav { grid-template-columns: repeat(5, 1fr); gap: 2px; }
+  nav a { flex-direction: column; padding: 8px 0; gap: 5px; font-size: clamp(10px, 2.7vw, 14px); }
+  main { padding: 22px 16px; }
+  h1 { font-size: 25px; }
+  header { margin-bottom: 18px; }
+}
+@media (max-width: 639px) {
+  aside { padding: 12px 4px 8px; }
+  .brand { margin: 0 12px 12px; }
+  .date { font-size: 12px; }
+  .welcome { padding: 22px 18px; }
+  .welcome h2, .welcome p { max-width: none; }
+  .welcome p { font-size: 14px; margin-bottom: 38px; }
+  .welcome img { width: 46%; max-height: 100px; }
+  .stat { padding: 14px; }
+  .stat div { display: flex; flex: 1; align-items: center; justify-content: space-between; }
+  .stat strong { font-size: 21px; margin: 0; }
+  .tile { width: 39px; height: 39px; }
+  .empty { padding: 30px 0; }
+}
+@media (max-width: 360px) {
+  .welcome img { width: 36%; }
+}

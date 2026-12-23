@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <defs>
+    <g id="book" stroke-linejoin="round">
+      <path d="M0 0 121 18 178 -6V20L121 45 0 27Q-12 13 0 0" fill="currentColor"/>
+      <path d="m124 21 51-22v18l-51 23q-6-10 0-19" fill="#fffdf8"/>
+      <path d="m125 28 48-21m-49 27 37-16" stroke="#deddee"/>
+      <path d="M0 0 55-22 178-6l-57 24Z" fill="currentColor"/>
+      <path d="M0 0 55-22 178-6l-57 24Z" fill="white" opacity=".23"/>
+      <path d="m12 6-1 18m6-17-1 18m86-6-1 17" stroke="white" stroke-width="3" opacity=".48"/>
+    </g>
+    <path id="star" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10"/>
+  </defs>
+  <circle cx="224" cy="135" r="118" fill="#dedfff"/>
+  <ellipse cx="221" cy="191" rx="131" ry="12" fill="#cbcafa"/>
+  <use href="#book" color="#6357d9" transform="translate(126 150)"/>
+  <use href="#book" color="#32afa7" transform="translate(301 125) scale(-1 1)"/>
+  <use href="#book" color="#9181f8" transform="translate(122 88)"/>
+  <path d="m158 78 39 5 35-13-41-5Z" fill="#f3f1ff"/>
+  <path d="m257 107 14-6v31l-7-3-7 9Z" fill="#ffac59"/>
+  <path d="M27 142C4 70 135 50 98 97S63 9 286 56" stroke="#8375e3" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+  <path d="M266 44 367 9l-39 67-22-20-15 12 1-17Z" fill="#fff"/>
+  <path d="m292 51 75-42-66 46-10 13Z" fill="#9181f8"/>
+  <path d="m301 55 27 21 39-67Z" fill="#b9b3ff"/>
+  <path d="m301 55 6 5-16 8Z" fill="#6758db"/>
+  <use href="#star" x="143" y="34" fill="#ffb452"/>
+  <use href="#star" x="347" y="127" fill="#8672ee"/>
+  <use href="#star" x="72" y="166" fill="#9283f5"/>
+  <circle cx="327" cy="162" r="4" fill="#ffb452"/>
+  <circle cx="65" cy="39" r="4" fill="#a298ef"/>
+</svg>
