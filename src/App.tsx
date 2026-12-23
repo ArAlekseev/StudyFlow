@@ -2,9 +2,28 @@ import { useEffect, useState } from 'react'
 import { CalendarDays, GraduationCap, Laptop } from 'lucide-react'
 import { pageFromHash, pages } from './navigation'
 import Overview from './pages/Overview'
+import Subjects from './pages/Subjects'
+import Tasks from './pages/Tasks'
+import Settings from './pages/Settings'
+import { load, persist } from './storage'
+import type { StudyData } from './domain'
+
+function readStorage() {
+  try {
+    return load()
+  } catch (reason) {
+    return reason as Error
+  }
+}
 
 export default function App() {
   const [page, setPage] = useState(() => pageFromHash(location.hash))
+  const [snapshot, setSnapshot] = useState(readStorage)
+
+  function save(data: StudyData) {
+    if (snapshot instanceof Error) throw snapshot
+    setSnapshot(persist(snapshot, data))
+  }
 
   useEffect(() => {
     function navigate() {
@@ -48,7 +67,11 @@ export default function App() {
             })}</span>
           </div>
         </header>
-        {page.id === 'overview' ? <Overview /> : (
+        {snapshot instanceof Error ? <p role="alert">{snapshot.message}</p>
+          : page.id === 'subjects' ? <Subjects data={snapshot.data} save={save} />
+          : page.id === 'tasks' ? <Tasks data={snapshot.data} save={save} />
+          : page.id === 'settings' ? <Settings data={snapshot.data} save={save} />
+          : page.id === 'overview' ? <Overview hasData={snapshot.data.subjects.length > 0} /> : (
           <section className="card empty">
             <page.icon size={38} />
             <h2>{page.heading}</h2>

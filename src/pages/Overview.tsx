@@ -7,12 +7,13 @@ const stats = [
   { icon: Clock3, label: 'Осталось времени', value: '0 ч', tone: 'orange', link: '#schedule' },
 ]
 
-export default function Overview() {
+export default function Overview({ hasData }: { hasData: boolean }) {
   return (
     <div className="grid gap-5">
       <section className="welcome">
         <h2>Добро пожаловать в StudyFlow!</h2>
-        <p>Начните с дисциплин, чтобы собрать задания<br className="hidden sm:block" /> и спланировать учебную неделю.</p>
+        <p>{hasData ? 'Управляйте дисциплинами и заданиями.' :
+          <>Начните с дисциплин, чтобы собрать задания<br className="hidden sm:block" /> и спланировать учебную неделю.</>}</p>
         <a className="inline-flex items-center gap-3" href="#subjects">
           К дисциплинам <ArrowRight size={17} />
         </a>
@@ -22,7 +23,7 @@ export default function Overview() {
         {stats.map(({ icon: Icon, label, value, tone, link }) => (
           <a key={label} href={link} className="card stat flex items-center gap-4">
             <span className={'tile ' + tone}><Icon /></span>
-            <div>{label}<strong className="block">{value}</strong></div>
+            <div>{label}<strong className="block">{hasData ? '—' : value}</strong></div>
           </a>
         ))}
       </div>
@@ -39,7 +40,7 @@ export default function Overview() {
           <h2><a href="#tasks">Ближайшие дедлайны <ArrowRight size={19} /></a></h2>
           <div className="empty">
             <Flag size={36} />
-            <h3>Нет ближайших дедлайнов</h3>
+            <h3>{hasData ? 'Сроки доступны в заданиях' : 'Нет ближайших дедлайнов'}</h3>
             <p>Здесь появятся сроки сдачи заданий.</p>
           </div>
         </section>

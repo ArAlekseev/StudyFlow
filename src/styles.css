@@ -104,3 +104,51 @@ h2 { font-weight: 650; font-size: 18px; letter-spacing: -.3px; }
 @media (max-width: 360px) {
   .welcome img { width: 36%; }
 }
+
+main, form, fieldset, label { min-width: 0; }
+.card, dialog { overflow-wrap: anywhere; }
+button, .primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  color: #536078;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px;
+  border-radius: 10px;
+}
+button:hover { background: #efedff; color: var(--accent); }
+.primary, .danger { padding-inline: 16px; background: var(--accent); color: white; }
+.primary:hover, .danger:hover { color: white; background: #483bbd; }
+.danger, .danger:hover { background: #b22841; }
+.entry { display: flex; align-items: center; gap: 12px; padding: 18px; }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; }
+.card p, dialog p { color: var(--muted); font-size: 14px; }
+dialog {
+  margin: auto;
+  width: min(490px, 94vw);
+  max-height: 92dvh;
+  padding: clamp(16px, 4vw, 26px);
+  border-radius: 18px;
+  color: inherit;
+}
+dialog::backdrop { background: #1c233a66; }
+label, legend { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
+legend { padding-bottom: 8px; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d5daea;
+  border-radius: 9px;
+  font-weight: 400;
+  background: white;
+}
+textarea { height: auto; }
+input[type=color] { cursor: pointer; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+:is(input, select, textarea, button):focus-visible { outline: 2px solid var(--accent); }
+p[role=alert] { padding: 12px; border-radius: 10px; background: #fff1f3; color: #a51e39; }
