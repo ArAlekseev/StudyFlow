@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { duration } from '../format'
 import { Check, ListChecks, Plus } from 'lucide-react'
 import { Actions, Editor, field, minutes, type PageProps } from '../components/Editor'
 import { completed, finishTask, localDate, priorities, saveTask, status, type Task } from '../domain'
@@ -88,10 +89,10 @@ export default function Tasks({ data, save }: PageProps) {
             </div>
             {task.description && <p className="whitespace-pre-wrap">{task.description}</p>}
             <div className="flex items-center flex-wrap gap-3 text-sm">
-              <span className="purple rounded-lg px-3 py-1">{status(task)}</span>
+              <span className={completed(task) >= task.estimate ? 'task-status teal' : 'task-status purple'}>{status(task)}</span>
               <span>До {task.deadline.split('-').reverse().join('.')}</span>
               <span>Приоритет: {priorities[task.priority].toLowerCase()}</span>
-              <span>{completed(task)} из {task.estimate} мин</span>
+              <span>Выполнено {duration(completed(task))} из {duration(task.estimate)}</span>
               {completed(task) < task.estimate && <button className="ml-auto" onClick={() => setFinishing(task)}>
                 <Check size={17} />Завершить
               </button>}
@@ -103,7 +104,7 @@ export default function Tasks({ data, save }: PageProps) {
       {finishing && <Editor title="Завершить задание?" action="Завершить" close={() => setFinishing(undefined)}
         submit={() => save({ ...data, tasks: data.tasks.map(task =>
           task.id === finishing.id ? finishTask(task, localDate()) : task) })}>
-        <p>Записать оставшиеся {finishing.estimate - completed(finishing)} мин за сегодня для «{finishing.name}»?</p>
+        <p>Записать оставшиеся {duration(finishing.estimate - completed(finishing))} за сегодня для «{finishing.name}»?</p>
       </Editor>}
     </div>
   )

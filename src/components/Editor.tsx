@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Pencil, Trash2, X } from 'lucide-react'
 import type { StudyData } from '../domain'
 
@@ -23,9 +23,10 @@ type EditorProps = {
 export function Editor({ title, close, submit, action = 'Сохранить', children }: EditorProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [error, setError] = useState('')
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = dialog.current!
     element.showModal()
+    element.querySelector<HTMLInputElement>('input')?.focus()
     return () => element.close()
   }, [])
 

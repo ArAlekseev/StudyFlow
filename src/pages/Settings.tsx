@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { Actions, Editor, field, minutes, type PageProps } from '../components/Editor'
 import { localDate, removeOverride, saveOverride } from '../domain'
 import { demoData } from '../demo'
+import { duration } from '../format'
 
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
 
@@ -48,7 +49,7 @@ export default function Settings({ data, save }: PageProps) {
         {Object.keys(data.overrides).sort().map(date => (
           <div className="flex gap-2 items-center flex-wrap" key={date}>
             <span className="flex-1">{date.split('-').reverse().join('.')}</span>
-            <span>{data.overrides[date]} мин</span>
+            <span>{duration(data.overrides[date])}</span>
             <Actions name={date} edit={() => setEditing(date)}
               remove={() => save(removeOverride(data, date))} />
           </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CalendarDays, GraduationCap, Laptop } from 'lucide-react'
 import { pageFromHash, pages } from './navigation'
 import Planning from './pages/Planning'
@@ -18,6 +18,8 @@ function readStorage() {
 
 export default function App() {
   const [page, setPage] = useState(() => pageFromHash(location.hash))
+  const previousPage = useRef(page)
+  const main = useRef<HTMLElement>(null)
   const [snapshot, setSnapshot] = useState(readStorage)
   const [today, setToday] = useState(() => localDate())
 
@@ -49,10 +51,13 @@ export default function App() {
 
   useEffect(() => {
     document.title = page.title + ' — StudyFlow'
+    if (previousPage.current !== page) main.current?.focus({ preventScroll: true })
+    previousPage.current = page
   }, [page])
 
   return (
     <div className="shell">
+      <button className="skip primary" onClick={() => main.current?.focus()}>К содержимому</button>
       <aside className="flex flex-col bg-white">
         <a href="#overview" className="brand flex items-center gap-3">
           <span className="grid place-items-center"><GraduationCap size={27} /></span>
@@ -70,9 +75,9 @@ export default function App() {
         </div>
       </aside>
 
-      <main>
+      <main ref={main} tabIndex={-1} aria-labelledby="page-title">
         <header className="flex flex-wrap items-center justify-between gap-2">
-          <h1>{page.title}</h1>
+          <h1 id="page-title">{page.title}</h1>
           <div className="date flex items-center gap-2">
             <CalendarDays size={18} />
             <span>{new Date().toLocaleDateString('ru-RU', {

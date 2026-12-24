@@ -3,13 +3,9 @@ import { ArrowRight, BookOpen, Clock3, Flag, ListChecks } from 'lucide-react'
 import books from '../assets/books.svg'
 import { DayPlan, TaskLabel, Warnings, dateLabel, type LogWork } from '../components/DayPlan'
 import type { PlanView } from '../planning'
+import { duration } from '../format'
 
 const LoadChart = lazy(() => import('../components/LoadChart'))
-
-function duration(minutes: number) {
-  const hours = Math.floor(minutes / 60)
-  return hours + ' ч' + (minutes % 60 ? ' ' + minutes % 60 + ' мин' : '')
-}
 
 export default function Overview({ view, log }: { view: PlanView, log: LogWork }) {
   const today = view.days.find(day => day.date === view.today)!
@@ -47,7 +43,7 @@ export default function Overview({ view, log }: { view: PlanView, log: LogWork }
           {view.upcoming.map(item => (
             <div className="plan-row" key={item.task.id}>
               <TaskLabel {...item} />
-              <span className="duration">{dateLabel(item.task.deadline)}</span>
+              <time className="duration" dateTime={item.task.deadline}>{dateLabel(item.task.deadline, view.today)}</time>
             </div>
           ))}
           {!view.upcoming.length && <div className="empty">

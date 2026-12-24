@@ -56,7 +56,12 @@ export function buildView(data: StudyData, today: string, weekOffset = 0) {
   return {
     today, days, remaining, activeCount: active.length, subjectCount: data.subjects.length,
     upcoming: active.filter(t => t.deadline >= today).sort(compareTasks).slice(0, 5).map(describe),
-    overdue: plan.overdue.map(detail), deficits: plan.deficits.map(detail),
+    overdue: plan.overdue.map(detail),
+    deficits: plan.deficits.map(entry => {
+      const item = detail(entry)
+      const left = item.task.estimate - completed(item.task)
+      return { ...item, left, scheduled: left - item.minutes }
+    }),
   }
 }
 

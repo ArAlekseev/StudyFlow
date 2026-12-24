@@ -4,6 +4,7 @@ import type { PageProps } from '../components/Editor'
 import { DayPlan, Warnings, dateLabel, type LogWork } from '../components/DayPlan'
 import { buildView, recordWork, type PlanView } from '../planning'
 import { localDate } from '../domain'
+import { duration } from '../format'
 import Overview from './Overview'
 
 export default function Planning({ data, save, today, overview }: PageProps & { today: string, overview: boolean }) {
@@ -23,19 +24,20 @@ export default function Planning({ data, save, today, overview }: PageProps & { 
     <div className="grid gap-4">
       <div className="week-controls card">
         <button aria-label="Предыдущая неделя" onClick={() => setOffset(offset - 1)}><ChevronLeft /></button>
-        <h2>{range}</h2>
+        <h2 aria-live="polite" aria-atomic="true">{range}</h2>
         <button aria-label="Следующая неделя" onClick={() => setOffset(offset + 1)}><ChevronRight /></button>
         <button className="purple" onClick={() => setOffset(0)}>Текущая неделя</button>
       </div>
       <Warnings view={view} />
       {view.days.map(day => (
         <section key={day.date} className="card schedule-day" aria-current={day.date === today ? 'date' : undefined}>
-          <div>
-            <h2 className="capitalize">{day.label}, {dateLabel(day.date)}</h2>
-            {day.date === today && <strong className="text-sm text-indigo-700">Сегодня</strong>}
-            {day.date >= today && <p>Свободно {day.free} мин</p>}
+          <div className="day-title">
+            <h2><time dateTime={day.date}>{day.label}, {dateLabel(day.date)}</time></h2>
+            {day.date === today && <strong>Сегодня</strong>}
           </div>
-          <DayPlan day={day} log={day.date === today ? log : undefined} />
+          {day.busy > 0 || day.date === today
+            ? <DayPlan day={day} log={day.date === today ? log : undefined} />
+            : <p>{day.date < today ? 'Нет записей работы' : day.limit ? 'Нет заданий' : 'Выходной'} · Лимит {duration(day.limit)}</p>}
         </section>
       ))}
     </div>

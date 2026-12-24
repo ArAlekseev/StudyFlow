@@ -19,10 +19,17 @@ it('связывает план и предупреждения с задани�
   expect(view).toMatchObject({ subjectCount: 3, activeCount: 4, remaining: 365 })
   expect(view.upcoming.map(item => item.task.id)).toEqual(['1', '2', '3'])
   expect(view.overdue).toMatchObject([{ task: { id: '4' }, minutes: 30 }])
-  expect(view.deficits).toMatchObject([{ task: { id: '2' }, minutes: 30 }])
+  expect(view.deficits).toMatchObject([{ task: { id: '2' }, minutes: 30, left: 60, scheduled: 30 }])
   expect(view.days[0].allocations).toMatchObject([
     { subject: { id: 'math' }, minutes: 65 }, { subject: { id: 'cs' }, minutes: 30 },
   ])
+})
+
+it('показывает дефицит по остатку задания с учётом плана за всю неделю', () => {
+  const data = demoData(today)
+  data.tasks = [{ ...data.tasks[0], deadline: '2026-12-22', estimate: 300 }]
+  const view = buildView(data, today)
+  expect(view.deficits).toMatchObject([{ left: 275, scheduled: 215, minutes: 60 }])
 })
 
 it('пересчитывает занятость и остаток после записи и исправления работы', () => {
