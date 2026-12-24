@@ -22,10 +22,15 @@ export interface Schedule {
 
 const rank = { high: 0, medium: 1, low: 2 }
 
-function compareTasks(a: Task, b: Task) {
+export function compareTasks(a: Task, b: Task) {
   if (a.deadline !== b.deadline) return a.deadline < b.deadline ? -1 : 1
   if (a.priority !== b.priority) return rank[a.priority] - rank[b.priority]
   return a.id === b.id ? 0 : a.id < b.id ? -1 : 1
+}
+
+export function dailyLimit(availability: Availability, day: Date) {
+  const weekday = (day.getDay() + 6) % 7
+  return availability.overrides[localDate(day)] ?? availability.weekly[weekday]
 }
 
 function calendar(today: string, last: string, availability: Availability): PlanDay[] {
@@ -35,8 +40,7 @@ function calendar(today: string, last: string, availability: Availability): Plan
   // При переводе часов календарный день может быть длиннее или короче 24 часов.
   while (cursor <= end) {
     const date = localDate(cursor)
-    const weekday = (cursor.getDay() + 6) % 7
-    const availableMinutes = availability.overrides[date] ?? availability.weekly[weekday]
+    const availableMinutes = dailyLimit(availability, cursor)
     days.push({ date, availableMinutes, allocations: [] })
     cursor.setDate(cursor.getDate() + 1)
   }

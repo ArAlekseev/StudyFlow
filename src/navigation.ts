@@ -4,8 +4,7 @@ export const pages = [
   { id: 'overview', title: 'Обзор', icon: LayoutDashboard },
   { id: 'subjects', title: 'Дисциплины', icon: BookOpen },
   { id: 'tasks', title: 'Задания', icon: ListChecks },
-  { id: 'schedule', title: 'Расписание', icon: CalendarDays,
-    heading: 'Расписание пока пусто', hint: 'Здесь появится учебный план на неделю.' },
+  { id: 'schedule', title: 'Расписание', icon: CalendarDays },
   { id: 'settings', title: 'Настройки', icon: Settings },
 ] as const
 

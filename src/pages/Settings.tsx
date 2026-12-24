@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Actions, Editor, field, minutes, type PageProps } from '../components/Editor'
-import { removeOverride, saveOverride } from '../domain'
+import { localDate, removeOverride, saveOverride } from '../domain'
+import { demoData } from '../demo'
 
 const weekdays = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
 
@@ -9,6 +10,7 @@ export default function Settings({ data, save }: PageProps) {
   const [editing, setEditing] = useState<string>()
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const [demo, setDemo] = useState(false)
 
   return (
     <div className="grid gap-5">
@@ -55,6 +57,18 @@ export default function Settings({ data, save }: PageProps) {
           <Plus size={18} />Добавить исключение
         </button>
       </section>
+      <section className="card p-5">
+        <h2>Демоданные</h2>
+        <p>Пример учебной недели с заданиями и записями работы.</p>
+        <button className="purple mt-3" onClick={() => setDemo(true)}>Загрузить демоданные</button>
+      </section>
+      {demo && <Editor title="Заменить текущие данные?" action="Заменить данные"
+        close={() => setDemo(false)} submit={() => {
+          save(demoData(localDate()))
+          location.hash = 'overview'
+        }}>
+        <p>Дисциплины, задания, записи работы и настройки будут заменены примером. Отменить замену нельзя.</p>
+      </Editor>}
       {editing !== undefined && <Editor title="Исключение" close={() => setEditing(undefined)} submit={form => {
         save(saveOverride(data, editing, field(form, 'date'), minutes(form.get('minutes'))))
       }}>

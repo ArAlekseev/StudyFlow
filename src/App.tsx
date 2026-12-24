@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { CalendarDays, GraduationCap, Laptop } from 'lucide-react'
 import { pageFromHash, pages } from './navigation'
-import Overview from './pages/Overview'
+import Planning from './pages/Planning'
 import Subjects from './pages/Subjects'
 import Tasks from './pages/Tasks'
 import Settings from './pages/Settings'
 import { load, persist } from './storage'
-import type { StudyData } from './domain'
+import { localDate, type StudyData } from './domain'
 
 function readStorage() {
   try {
@@ -19,6 +19,19 @@ function readStorage() {
 export default function App() {
   const [page, setPage] = useState(() => pageFromHash(location.hash))
   const [snapshot, setSnapshot] = useState(readStorage)
+  const [today, setToday] = useState(() => localDate())
+
+  useEffect(() => {
+    const now = new Date()
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+    const refresh = () => setToday(localDate())
+    const timer = window.setTimeout(refresh, midnight.getTime() - now.getTime() + 100)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [today])
 
   function save(data: StudyData) {
     if (snapshot instanceof Error) throw snapshot
@@ -71,13 +84,7 @@ export default function App() {
           : page.id === 'subjects' ? <Subjects data={snapshot.data} save={save} />
           : page.id === 'tasks' ? <Tasks data={snapshot.data} save={save} />
           : page.id === 'settings' ? <Settings data={snapshot.data} save={save} />
-          : page.id === 'overview' ? <Overview hasData={snapshot.data.subjects.length > 0} /> : (
-          <section className="card empty">
-            <page.icon size={38} />
-            <h2>{page.heading}</h2>
-            <p>{page.hint}</p>
-          </section>
-        )}
+          : <Planning key={page.id} data={snapshot.data} save={save} today={today} overview={page.id === 'overview'} />}
       </main>
     </div>
   )
