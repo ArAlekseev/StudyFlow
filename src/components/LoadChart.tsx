@@ -12,14 +12,16 @@ export default function LoadChart({ days }: { days: DayView[] }) {
   return (
     <section className="card p-5 min-w-0">
       <h2>Загрузка текущей недели</h2>
-      <table className="sr-only">
-        <caption>Загрузка по дням недели</caption>
-        <thead><tr><th>Дата</th>{series.map(s => <th key={s.key}>{s.name}</th>)}</tr></thead>
-        <tbody>{days.map(day => <tr key={day.date}>
-          <th scope="row">{day.label}, {day.date.split('-').reverse().join('.')}</th>
-          <td>{duration(day.done)}</td><td>{duration(day.planned)}</td><td>{duration(day.free)}</td>
-        </tr>)}</tbody>
-      </table>
+      <div className="sr-only">
+        <table>
+          <caption>Загрузка по дням недели</caption>
+          <thead><tr><th>Дата</th>{series.map(s => <th key={s.key}>{s.name}</th>)}</tr></thead>
+          <tbody>{days.map(day => <tr key={day.date}>
+            <th scope="row">{day.label}, {day.date.split('-').reverse().join('.')}</th>
+            <td>{duration(day.done)}</td><td>{duration(day.planned)}</td><td>{duration(day.free)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
       <div className="flex flex-wrap gap-3 text-sm my-4">
         {series.map(s => <span key={s.key}><span className="dot" style={{ background: s.color }} />{s.name}</span>)}
       </div>
